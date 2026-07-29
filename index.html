@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Steenie Cars</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: #111;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #ff3b3b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        /* HERO */
+        .hero {
+            height: 450px;
+            background:
+                linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)),
+                url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7");
+
+            background-size: cover;
+            background-position: center;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .hero button {
+            margin-top: 25px;
+            padding: 15px 30px;
+            background: #ff3b3b;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        /* SEARCH */
+        .search-box {
+            padding: 30px 6%;
+            background: white;
+            text-align: center;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 13px;
+            margin: 5px;
+            width: 250px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* CARS */
+        .cars {
+            padding: 50px 6%;
+        }
+
+        .cars h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .car-container {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .car-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .car-info {
+            padding: 20px;
+        }
+
+        .car-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #e63946;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .location {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .car-info button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .details-btn {
+            background: #111;
+            color: white;
+        }
+
+        .deposit-btn {
+            background: #008000;
+            color: white;
+        }
+
+        /* SELL SECTION */
+        .sell {
+            background: #111;
+            color: white;
+            padding: 50px 6%;
+            text-align: center;
+        }
+
+        .sell h2 {
+            margin-bottom: 15px;
+        }
+
+        .sell form {
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .sell input,
+        .sell textarea,
+        .sell select {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .sell button {
+            padding: 14px 30px;
+            background: #ff3b3b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero h2 {
+                font-size: 35px;
+            }
+
+            .search-box input,
+            .search-box select {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <h1>🚗 Steenie Cars</h1>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#cars">Buy Cars</a>
+        <a href="#sell">Sell Your Car</a>
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div>
+        <h2>Find Your Dream Car</h2>
+
+        <p>
+            Buy and sell cars easily with Steenie Cars.
+        </p>
+
+        <button onclick="document.getElementById('cars').scrollIntoView()">
+            Browse Cars
+        </button>
+    </div>
+
+</section>
+
+
+<!-- SEARCH -->
+<section class="search-box">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search car brand or model..."
+        onkeyup="searchCars()"
+    >
+
+    <select id="type" onchange="searchCars()">
+        <option value="">All Cars</option>
+        <option value="BMW">BMW</option>
+        <option value="Toyota">Toyota</option>
+        <option value="Mercedes">Mercedes</option>
+        <option value="Porsche">Porsche</option>
+    </select>
+
+</section>
+
+
+<!-- CAR LISTINGS -->
+<section class="cars" id="cars">
+
+    <h2>🚘 Cars For Sale</h2>
+
+    <div class="car-container" id="carContainer">
+
+
+        <!-- CAR 1 -->
+        <div class="car-card" data-name="BMW 3 Series">
+
+            <img
+                src="https://images.unsplash.com/photo-1555215695-3004980ad54e"
+                alt="BMW 3 Series"
+            >
+
+            <div class="car-info">
+
+                <h3>BMW 3 Series</h3>
+
+                <p>2022 • Automatic • Petrol</p>
+
+                <p class="location">
+                    📍 Nairobi, Kenya
+                </p>
+
+                <div class="price">
+                    $35,000
+                </div>
+
+                <button
+                    class="details-btn"
+                    onclick="showDetails('BMW 3 Series')">
+                    View Details
+                </button>
+
+                <button
+                    class="deposit-btn"
+                    onclick="payDeposit('BMW 3 Series', 500)">
+                    💳 Pay $500 Deposit
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- CAR 2 -->
+        <div class="car-card" data-name="Toyota Land Cruiser">
+
+            <img
+                src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b"
+                alt="Toyota Land Cruiser"
+            >
+
+            <div class="car-info">
+
+                <h3>Toyota Land Cruiser</h3>
+
+                <p>2021 • Automatic • Diesel</p>
+
+                <p class="location">
+                    📍 Nakuru, Kenya
+                </p>
+
+                <div class="price">
+                    $55,000
+                </div>
+
+                <button
+                    class="details-btn"
+                    onclick="showDetails('Toyota Land Cruiser')">
+                    View Details
+                </button>
+
+                <button
+                    class="deposit-btn"
+                    onclick="payDeposit('Toyota Land Cruiser', 500)">
+                    💳 Pay $500 Deposit
+                </button>
+
+            </div>
+        </div>
+
+
+        <!-- CAR 3 -->
+        <div class="car-card" data-name="Porsche 911">
+
+            <img
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70"
+                alt="Porsche 911"
+            >
+
+            <div class="car-info">
+
+                <h3>Porsche 911</h3>
+
+                <p>2023 • Automatic • Petrol</p>
+
+                <p class="location">
+                    📍 Mombasa, Kenya
+                </p>
+
+                <div class="price">
+                    $80,000
+                </div>
+
+                <button
+                    class="details-btn"
+                    onclick="showDetails('Porsche 911')">
+                    View Details
+                </button>
+
+                <button
+                    class="deposit-btn"
+                    onclick="payDeposit('Porsche 911', 500)">
+                    💳 Pay $500 Deposit
+                </button>
+
+            </div>
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- SELL YOUR CAR -->
+<section class="sell" id="sell">
+
+    <h2>🚗 Sell Your Car</h2>
+
+    <p>
+        List your vehicle on Steenie Cars.
+    </p>
+
+    <form onsubmit="submitCar(event)">
+
+        <input
+            type="text"
+            id="carName"
+            placeholder="Car brand and model"
+            required
+        >
+
+        <input
+            type="number"
+            id="carYear"
+            placeholder="Year"
+            required
+        >
+
+        <input
+            type="number"
+            id="carPrice"
+            placeholder="Price"
+            required
+        >
+
+        <input
+            type="text"
+            id="carLocation"
+            placeholder="Location"
+            required
+        >
+
+        <input
+            type="url"
+            id="carImage"
+            placeholder="Link to car image"
+            required
+        >
+
+        <textarea
+            id="carDescription"
+            placeholder="Describe your car..."
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit">
+            🚀 Post Car For Sale
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <p>
+        © 2026 Steenie Cars
+    </p>
+
+    <p>
+        Buy • Sell • Drive
+    </p>
+
+</footer>
+
+
+<script>
+
+    /* SEARCH CARS */
+
+    function searchCars() {
+
+        let search =
+            document
+            .getElementById("search")
+            .value
+            .toLowerCase();
+
+        let type =
+            document
+            .getElementById("type")
+            .value
+            .toLowerCase();
+
+        let cars =
+            document
+            .querySelectorAll(".car-card");
+
+        cars.forEach(function(car) {
+
+            let name =
+                car
+                .getAttribute("data-name")
+                .toLowerCase();
+
+            if (
+                name.includes(search) &&
+                (type === "" || name.includes(type))
+            ) {
+
+                car.style.display = "block";
+
+            } else {
+
+                car.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    /* CAR DETAILS */
+
+    function showDetails(car) {
+
+        alert(
+            "You selected: " +
+            car +
+            "\n\nA full car details page will be added in the next version."
+        );
+
+    }
+
+
+    /* PAYMENT DEMO */
+
+    function payDeposit(car, amount) {
+
+        alert(
+            "Payment for " +
+            car +
+            "\n\nDeposit: $" +
+            amount +
+            "\n\nThis is currently a demo. " +
+            "A real payment provider must be connected before accepting real money."
+        );
+
+    }
+
+
+    /* SELL CAR */
+
+    function submitCar(event) {
+
+        event.preventDefault();
+
+        let name =
+            document
+            .getElementById("carName")
+            .value;
+
+        let price =
+            document
+            .getElementById("carPrice")
+            .value;
+
+        alert(
+            "Your car listing has been submitted!\n\n" +
+            "Car: " + name +
+            "\nPrice: $" + price +
+            "\n\nIn the full version, this listing will be saved to a database."
+        );
+
+        event.target.reset();
+
+    }
+
+</script>
+
+</body>
+</html>
